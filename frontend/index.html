@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL→SQL Terminal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="terminal-title">
+                <span class="prompt">$</span> NL→SQL Terminal
+                <span class="blink">_</span>
+            </h1>
+            <div class="status-bar">
+                <span id="api-status" class="status-indicator">
+                    <span class="dot"></span> API: <span id="api-status-text">checking...</span>
+                </span>
+                <span id="tables-count" class="status-indicator">
+                    Tables: <span id="tables-count-text">0</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: CSV Import -->
+            <section class="panel csv-panel">
+                <h2 class="panel-title">
+                    <span class="icon">📁</span> CSV Import
+                </h2>
+
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <div class="upload-icon">⬆</div>
+                        <p>Drag & Drop CSV file here</p>
+                        <p class="upload-hint">or click to browse</p>
+                        <input type="file" id="csv-file-input" accept=".csv" hidden>
+                    </div>
+                </div>
+
+                <div id="csv-preview-section" class="hidden">
+                    <h3 class="section-title">Preview</h3>
+
+                    <div class="config-row">
+                        <label>
+                            Table name:
+                            <input type="text" id="table-name-input" class="terminal-input" placeholder="my_table">
+                        </label>
+                        <label>
+                            Delimiter:
+                            <input type="text" id="delimiter-input" class="terminal-input" value="," maxlength="1">
+                        </label>
+                    </div>
+
+                    <div id="csv-preview-table" class="preview-container"></div>
+
+                    <div class="button-row">
+                        <button id="import-btn" class="terminal-btn primary">
+                            <span class="icon">⚡</span> Import to SQLite
+                        </button>
+                        <button id="cancel-import-btn" class="terminal-btn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <div id="import-result" class="result-box hidden"></div>
+            </section>
+
+            <!-- Right Panel: Chat / SQL Query -->
+            <section class="panel chat-panel">
+                <h2 class="panel-title">
+                    <span class="icon">💬</span> Interactive Query
+                    <button id="clear-history-btn" class="terminal-btn-small">Clear History</button>
+                </h2>
+
+                <!-- Tables List -->
+                <div class="tables-section">
+                    <h3 class="section-title">Available Tables</h3>
+                    <div id="tables-list" class="tables-list">
+                        <span class="loading">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Chat History -->
+                <div id="chat-container" class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="system-message">
+                            <span class="prompt">system:</span> Ready. Type a query like:
+                            <code>/TableName "your filter criteria"</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Input -->
+                <div class="query-input-section">
+                    <div class="input-row">
+                        <span class="prompt">query&gt;</span>
+                        <input
+                            type="text"
+                            id="query-input"
+                            class="terminal-input query-input"
+                            placeholder='Example: /Users "age > 25" por ciudad'
+                            autocomplete="off"
+                        >
+                        <button id="send-query-btn" class="terminal-btn primary">
+                            <span class="icon">▶</span> Run
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SQL Editor Modal -->
+    <div id="sql-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit SQL Query</h3>
+                <button id="close-modal-btn" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="sql-editor" class="sql-editor" rows="10"></textarea>
+                <div class="button-row">
+                    <button id="execute-sql-btn" class="terminal-btn primary">
+                        <span class="icon">⚡</span> Execute
+                    </button>
+                    <button id="cancel-sql-btn" class="terminal-btn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
